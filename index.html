@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101714">
+<title>JAVOKHIR FITNESS</title>
+
+<style>
+:root {
+  --bg:#101714;
+  --surface:#19231e;
+  --surface2:#222e27;
+  --text:#f2f7f3;
+  --muted:#9aaba0;
+  --accent:#a3e635;
+  --accent2:#75b92b;
+  --border:#304037;
+  --danger:#ff7777;
+  --shadow:0 8px 30px rgba(0,0,0,.16);
+}
+body.light {
+  --bg:#f2f5f1;
+  --surface:#ffffff;
+  --surface2:#e8eee7;
+  --text:#17231b;
+  --muted:#65736a;
+  --accent:#528d13;
+  --accent2:#3d7110;
+  --border:#d7e0d5;
+  --danger:#c83f3f;
+  --shadow:0 8px 25px rgba(0,0,0,.06);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65;
+  transition:background .2s,color .2s;
+}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.container {width:min(1050px,92%);margin:auto}
+header {
+  position:sticky;top:0;z-index:10;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.nav {
+  min-height:65px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+}
+.logo {font-weight:900;letter-spacing:1px;font-size:18px}
+.logo span {color:var(--accent)}
+.nav-actions {display:flex;gap:8px}
+.btn {
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  padding:9px 13px;border-radius:11px;
+  font-weight:650;
+}
+.btn.primary {background:var(--accent);color:#17210e;border:0}
+.btn:active {transform:scale(.97)}
+nav {
+  display:flex;gap:15px;overflow-x:auto;
+  padding:9px 0 12px;
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar {display:none}
+nav a {white-space:nowrap;color:var(--muted);font-size:13px}
+nav a:hover {color:var(--accent)}
+.hero {
+  padding:65px 0 45px;
+  background:
+  radial-gradient(ellipse at 90% 10%,rgba(163,230,53,.14),transparent 45%);
+}
+.tag {
+  display:inline-block;
+  color:var(--accent);
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:30px;padding:5px 12px;
+  font-size:12px;font-weight:800;
+  letter-spacing:1px;
+}
+h1 {
+  font-size:clamp(36px,8vw,66px);
+  line-height:1.08;letter-spacing:-2px;
+  margin:18px 0;
+}
+h1 span {color:var(--accent)}
+.hero p {color:var(--muted);max-width:600px}
+.hero-buttons {display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+section {padding:35px 0;scroll-margin-top:120px}
+.section-title {font-size:27px;margin:0 0 8px}
+.section-desc {color:var(--muted);margin:0 0 22px;font-size:14px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:19px;
+  box-shadow:var(--shadow);
+}
+.stat-label {font-size:12px;color:var(--muted)}
+.stat-value {font-size:27px;font-weight:850;margin-top:5px}
+.stat-value small {font-size:13px;color:var(--muted);font-weight:500}
+.accent {color:var(--accent)}
+.info {
+  background:var(--surface2);
+  border-left:3px solid var(--accent);
+  padding:13px 15px;border-radius:9px;
+  font-size:13px;margin-top:16px;
+}
+table {width:100%;border-collapse:collapse;font-size:13px}
+th,td {
+  padding:12px 9px;text-align:left;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+th {color:var(--accent);font-weight:750}
+td {color:var(--text)}
+.table-wrap {overflow-x:auto}
+.workout-head {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:15px;
+}
+.day-label {color:var(--accent);font-size:12px;font-weight:800}
+.exercise {
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.exercise:last-child {border-bottom:0}
+.exercise input[type=checkbox] {
+  width:21px;height:21px;accent-color:var(--accent);
+  flex-shrink:0;margin-top:5px;
+}
+.exercise-content {flex:1;min-width:0}
+.exercise-name {font-weight:800}
+.exercise-detail {font-size:13px;color:var(--muted);margin-top:4px}
+.exercise.done .exercise-name {
+  text-decoration:line-through;opacity:.55;
+}
+.progress-bg {
+  height:9px;border-radius:20px;
+  background:var(--surface2);overflow:hidden;
+}
+.progress-fill {
+  height:100%;width:0;background:var(--accent);
+  border-radius:20px;transition:width .2s;
+}
+.progress-text {font-size:12px;color:var(--muted);margin-top:7px}
+.week-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field {margin:9px 0}
+.field label {display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea {
+  width:100%;padding:11px;
+  border:1px solid var(--border);
+  border-radius:10px;background:var(--surface2);
+  color:var(--text);outline:none;
+}
+.field input:focus,.field textarea:focus {border-color:var(--accent)}
+.week-card h3 {margin:0 0 10px}
+.checklist {padding:0;list-style:none}
+.checklist li {margin:10px 0}
+.checklist input {accent-color:var(--accent);width:17px;height:17px}
+footer {
+  padding:35px 0;margin-top:30px;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px;
+}
+.footer-inner {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.small {font-size:12px;color:var(--muted)}
+.danger {color:var(--danger)}
+@media(min-width:700px) {
+  .stats-grid {grid-template-columns:repeat(4,1fr)}
+  .week-grid {grid-template-columns:repeat(4,1fr)}
+  .grid.meals {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:480px) {
+  .hero {padding:45px 0 30px}
+  .card {padding:15px}
+  .section-title {font-size:23px}
+  th,td {padding:10px 7px}
+  .stat-value {font-size:23px}
+}
+@media print {
+  :root,body,body.light {
+    --bg:#fff;--surface:#fff;--surface2:#f3f3f3;
+    --text:#111;--muted:#555;--accent:#477b12;
+    --border:#ddd;--shadow:none;
+  }
+  header,.hero-buttons,.no-print,button {display:none!important}
+  body {background:white;color:black}
+  .hero {padding:15px 0}
+  section {padding:15px 0;break-inside:avoid}
+  .card {box-shadow:none;break-inside:avoid}
+  .container {width:100%}
+  .week-grid {grid-template-columns:repeat(4,1fr)}
+  a {text-decoration:none}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="nav">
+      <div class="logo">JAVOKHIR<span>.</span>FITNESS</div>
+      <div class="nav-actions">
+        <button class="btn" id="themeBtn" aria-label="Rang rejimini almashtirish">☀️</button>
+        <button class="btn" onclick="window.print()">⎙ Print</button>
+      </div>
+    </div>
+    <nav>
+      <a href="#home">Bosh sahifa</a>
+      <a href="#stats">Maqsad</a>
+      <a href="#food">Ovqatlanish</a>
+      <a href="#training">Mashqlar</a>
+      <a href="#tracking">Nazorat</a>
+      <a href="#progress">8 hafta</a>
+      <a href="#safety">Xavfsizlik</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <span class="tag">8 WEEK FITNESS PROGRAM</span>
+  <h1>BUILD YOUR<br><span>STRONGER SELF.</span></h1>
+  <p>
+    Yelka mushaklarini rivojlantirish, umumiy kuchni oshirish
+    va sog‘lom odatlarni shakllantirish uchun uy sharoitidagi
+    8 haftalik mashg‘ulot rejasi.
+  </p>
+  <div class="hero-buttons">
+    <a href="#training" class="btn primary">Mashg‘ulotni boshlash →</a>
+    <a href="#tracking" class="btn">Natijalarni kuzatish</a>
+  </div>
+  <div class="info">
+    <b>Asosiy qoida:</b> texnika birinchi o‘rinda.
+    12 kg gantelni nazorat qila olmasang, yengilroq qarshilik
+    yoki gantelsiz variantdan foydalan.
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <h2 class="section-title">01 / Shaxsiy ko‘rsatkichlar</h2>
+  <p class="section-desc">Boshlang‘ich ma'lumotlar va asosiy maqsad.</p>
+  <div class="grid stats-grid">
+    <div class="card">
+      <div class="stat-label">YOSH</div>
+      <div class="stat-value">17 <small>yosh</small></div>
+    </div>
+    <div class="card">
+      <div class="stat-label">VAZN</div>
+      <div class="stat-value">56 <small>kg</small></div>
+    </div>
+    <div class="card">
+      <div class="stat-label">BO‘Y</div>
+      <div class="stat-value">170 <small>cm</small></div>
+    </div>
+    <div class="card">
+      <div class="stat-label">JIHOZ</div>
+      <div class="stat-value">12 <small>kg gantel</small></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:13px">
+    <h3 class="accent">Asosiy maqsad</h3>
+    <p>Deltoid mushaklarining old, o‘rta va orqa qismlarini
+    rivojlantirish. Butun tana kuchini oshirish va o‘sish
+    davrida yetarli ovqatlanish hamda tiklanishni ta'minlash.</p>
+    <div class="small">Haftasiga 3 mashg‘ulot + 4 tiklanish/faollik kuni.</div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <h2 class="section-title">02 / Ovqatlanish</h2>
+  <p class="section-desc">O‘zbekiston bozorlarida topiladigan mahsulotlardan namunaviy kunlik ratsion.</p>
+  <div class="table-wrap card">
+    <table>
+      <thead>
+        <tr><th>Vaqt</th><th>Ovqat</th><th>Mahsulotlar</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nonushta</td>
+          <td>To‘yimli nonushta</td>
+          <td>2 ta tuxum, non, sut, meva</td>
+        </tr>
+        <tr>
+          <td>Tamaddi</td>
+          <td>Yengil ovqat</td>
+          <td>Tvorog yoki qatiq, banan</td>
+        </tr>
+        <tr>
+          <td>Tushlik</td>
+          <td>Asosiy ovqat</td>
+          <td>Guruch yoki grechka, tovuq/mol go‘shti, salat</td>
+        </tr>
+        <tr>
+          <td>Mashq oldidan</td>
+          <td>Energiya</td>
+          <td>Banan va yogurt</td>
+        </tr>
+        <tr>
+          <td>Kechki ovqat</td>
+          <td>Muvozanatli taom</td>
+          <td>Kartoshka yoki makaron, go‘sht yoki baliq, sabzavot</td>
+        </tr>
+        <tr>
+          <td>Uxlash oldidan</td>
+          <td>Yengil tamaddi</td>
+          <td>Sut yoki qatiq</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid meals" style="margin-top:13px">
+    <div class="card">
+      <h3 class="accent">Protein</h3>
+      <p>Tuxum, tovuq, mol go‘shti, baliq, tvorog, qatiq, mosh va loviya.</p>
+    </div>
+    <div class="card">
+      <h3 class="accent">Uglevod</h3>
+      <p>Guruch, grechka, kartoshka, makaron, non, suli va mevalar.</p>
+    </div>
+    <div class="card">
+      <h3 class="accent">Foydali yog‘lar</h3>
+      <p>Yong‘oq, urug‘lar, o‘simlik moylari va baliq.</p>
+    </div>
+  </div>
+  <div class="info">
+    Ovqat miqdorini ochlik, to‘qlik, faollik va o‘sish ehtiyojiga
+    qarab moslashtir. 17 yoshda kaloriya va protein maqsadini
+    pediatr yoki sport dietologi bilan belgilash ma'qul.
+    Protein kukuni shart emas.
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+  <h2 class="section-title">03 / Mashg‘ulotlar</h2>
+  <p class="section-desc">Haftada uch kun. Mashqlarni bajarganingdan keyin belgilab bor.</p>
+
+  <div class="card" style="margin-bottom:13px">
+    <h3>Haftalik taqvim</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Kun</th><th>Reja</th></tr>
+        <tr><td>Dushanba</td><td>A — Yelka + ko‘krak</td></tr>
+        <tr><td>Seshanba</td><td>Dam olish / yurish</td></tr>
+        <tr><td>Chorshanba</td><td>B — Orqa + biceps</td></tr>
+        <tr><td>Payshanba</td><td>Dam olish</td></tr>
+        <tr><td>Juma</td><td>C — Yelka + oyoq</td></tr>
+        <tr><td>Shanba</td><td>Ixtiyoriy yengil faollik</td></tr>
+        <tr><td>Yakshanba</td><td>To‘liq dam olish</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:13px">
+    <div class="workout-head">
+      <div><div class="day-label">MONDAY / A</div><h3>Yelka + ko‘krak + triceps</h3></div>
+      <span class="tag">DAY A</span>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="a1">
+      <div class="exercise-content">
+        <div class="exercise-name">Dumbbell Shoulder Press</div>
+        <div class="exercise-detail">2 set × 8–10 takror | Tempo 2-1-2 | Dam 90 soniya. Faqat xavfsiz boshqara oladigan yuk bilan.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="a2">
+      <div class="exercise-content">
+        <div class="exercise-name">Incline Push-up</div>
+        <div class="exercise-detail">2 × 10–12 | Tempo 2-1-2 | Dam 60 soniya.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="a3">
+      <div class="exercise-content">
+        <div class="exercise-name">Prone Y-Raise</div>
+        <div class="exercise-detail">2 × 10–12 | Tempo 2-1-2 | Dam 45 soniya. Gantelsiz.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="a4">
+      <div class="exercise-content">
+        <div class="exercise-name">Close-Grip Push-up</div>
+        <div class="exercise-detail">2 × 6–10 | Nazoratli harakat | Dam 60 soniya.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:13px">
+    <div class="workout-head">
+      <div><div class="day-label">WEDNESDAY / B</div><h3>Orqa + biceps + tana markazi</h3></div>
+      <span class="tag">DAY B</span>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="b1">
+      <div class="exercise-content">
+        <div class="exercise-name">One-Arm Dumbbell Row</div>
+        <div class="exercise-detail">2 × 10 har qo‘lga | Tempo 2-1-2 | Dam 60–90 soniya.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="b2">
+      <div class="exercise-content">
+        <div class="exercise-name">Reverse Snow Angel</div>
+        <div class="exercise-detail">2 × 10–12 | Nazoratli harakat | Dam 45 soniya.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="b3">
+      <div class="exercise-content">
+        <div class="exercise-name">Biceps Curl</div>
+        <div class="exercise-detail">2 × 8–10 | Tempo 2-1-2 | Dam 60 soniya. Faqat texnika buzilmasa.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="b4">
+      <div class="exercise-content">
+        <div class="exercise-name">Bird Dog</div>
+        <div class="exercise-detail">2 × 10 har tomonga | Nazoratli harakat | Dam 45 soniya.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="workout-head">
+      <div><div class="day-label">FRIDAY / C</div><h3>Yelka + oyoq + core</h3></div>
+      <span class="tag">DAY C</span>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="c1">
+      <div class="exercise-content">
+        <div class="exercise-name">Pike Push-up</div>
+        <div class="exercise-detail">2 × 5–8 | Nazoratli harakat | Dam 90 soniya. Yengil variantdan boshla.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="c2">
+      <div class="exercise-content">
+        <div class="exercise-name">Bodyweight Squat</div>
+        <div class="exercise-detail">2 × 12 | Tempo 2-1-2 | Dam 60 soniya.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="c3">
+      <div class="exercise-content">
+        <div class="exercise-name">Reverse Lunge</div>
+        <div class="exercise-detail">2 × 8 har oyoqqa | Nazoratli harakat | Dam 60 soniya.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="c4">
+      <div class="exercise-content">
+        <div class="exercise-name">Side-Lying External Rotation</div>
+        <div class="exercise-detail">2 × 12 har tomon | Gantelsiz yoki juda yengil qarshilik | Dam 45 soniya.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <input type="checkbox" class="task" data-id="c5">
+      <div class="exercise-content">
+        <div class="exercise-name">Plank</div>
+        <div class="exercise-detail">2 × 20–30 soniya | Dam 45 soniya.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:13px">
+    <h3 class="accent">Mashg‘ulot bajarilishi</h3>
+    <div class="progress-bg"><div class="progress-fill" id="exerciseProgress"></div></div>
+    <div class="progress-text" id="exerciseText">0 / 13 mashq bajarildi</div>
+    <button class="btn no-print" style="margin-top:12px" id="resetTasks">Belgilarni tozalash</button>
+  </div>
+</section>
+
+<!-- WARMUP -->
+<section id="warmup">
+  <h2 class="section-title">04 / Qizish va cho‘zilish</h2>
+  <p class="section-desc">Har bir mashg‘ulot oldidan qizish, yakunida yengil cho‘zilish.</p>
+  <div class="grid">
+    <div class="card">
+      <h3 class="accent">Qizish — 7–10 daqiqa</h3>
+      <ul>
+        <li>Joyida yurish — 2 daqiqa</li>
+        <li>Arm circles — 30 soniya</li>
+        <li>Shoulder rolls — 30 soniya</li>
+        <li>Scapular push-up — 10 marta</li>
+        <li>Yengil squat — 10 marta</li>
+        <li>Yengil qo‘l harakatlari — 1–2 daqiqa</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="accent">Cho‘zilish — 5 daqiqa</h3>
+      <ul>
+        <li>Cross-body shoulder stretch — 20 soniya</li>
+        <li>Chest stretch — 20 soniya</li>
+        <li>Child's pose — 20 soniya</li>
+        <li>Tinch nafas olish — 1 daqiqa</li>
+      </ul>
+      <p class="small">Cho‘zilish og‘riqsiz va yengil bo‘lishi kerak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LATERAL RAISE -->
+<section id="alternatives">
+  <h2 class="section-title">05 / Lateral Raise alternativalari</h2>
+  <p class="section-desc">12 kg gantel bu mashq uchun juda og‘ir bo‘lishi mumkin.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Wall Slides</h3>
+      <p>2 × 12. Yelka harakatchanligi va nazorati uchun.</p>
+    </div>
+    <div class="card">
+      <h3>Prone Lateral Raise</h3>
+      <p>2 × 10–12. Gantelsiz bajariladi.</p>
+    </div>
+    <div class="card">
+      <h3>Yengil suv idishlari</h3>
+      <p>2 × 12. Faqat yengil va boshqariladigan qarshilik bilan.</p>
+    </div>
+  </div>
+  <div class="info">
+    12 kg gantel bilan qo‘lni siltab ko‘tarma.
+    Texnikani saqlay olmasang, mashqni yengillashtir.
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking">
+  <h2 class="section-title">06 / Haftalik nazorat</h2>
+  <p class="section-desc">Haftada bir marta natijalarni qayd et. Vaznni majburan oshirish shart emas.</p>
+  <div class="week-grid" id="weekInputs"></div>
+  <div class="card" style="margin-top:13px">
+    <h3 class="accent">Saqlash holati</h3>
+    <p id="saveStatus" class="small">Ma'lumotlar ushbu qurilmada saqlanadi.</p>
+    <button class="btn primary no-print" id="saveWeeks">Natijalarni saqlash</button>
+    <button class="btn no-print" id="exportWeeks">Jadvalni nusxalash</button>
+  </div>
+  <div class="info">
+    Taroziga har kuni chiqish shart emas. O‘lchovlarni bir xil
+    sharoitda qayd et. Kuch, energiya, uyqu va umumiy holatingni
+    ham kuzat.
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress">
+  <h2 class="section-title">07 / 8 haftalik progressiya</h2>
+  <p class="section-desc">Maqsad — har hafta og‘irlikni oshirish emas, harakat sifatini yaxshilash.</p>
+  <div class="table-wrap card">
+    <table>
+      <thead><tr><th>Hafta</th><th>Vazifa</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>Texnikani o‘rganish, yengil boshlash.</td></tr>
+        <tr><td>02</td><td>Harakatlarni to‘g‘ri va nazorat bilan bajarish.</td></tr>
+        <tr><td>03</td><td>Takrorlashlarni sifatli bajarish.</td></tr>
+        <tr><td>04</td><td>Texnikani mustahkamlash va tiklanishni baholash.</td></tr>
+        <tr><td>05</td><td>Imkon bo‘lsa, ayrim mashqlarga 1–2 takror qo‘shish.</td></tr>
+        <tr><td>06</td><td>Barqaror texnikani saqlash.</td></tr>
+        <tr><td>07</td><td>Harakat nazorati va umumiy kuchni baholash.</td></tr>
+        <tr><td>08</td><td>Natijalarni ko‘rib chiqish va tiklanish.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info">
+    Mushaklar to‘liq holdan toyishidan oldin setni tugat.
+    Og‘irlikni oshirish majburiy emas. Og‘riq paydo bo‘lsa,
+    mashqni to‘xtat.
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety">
+  <h2 class="section-title">08 / Xavfsizlik</h2>
+  <div class="card">
+    <ul class="checklist">
+      <li>✓ Mashqlarni imkon bo‘lsa, kattalar nazoratida bajar.</li>
+      <li>✓ 12 kg gantelni nazoratsiz ko‘tarma.</li>
+      <li>✓ Nafasni ushlab qolma.</li>
+      <li>✓ Bo‘g‘im og‘rig‘i bo‘lsa, mashqni to‘xtat.</li>
+      <li>✓ 8–10 soat uyquga harakat qil.</li>
+      <li>✓ Og‘ir yelka mashqlarini ketma-ket kunlarda bajarma.</li>
+      <li>✓ Kasallik yoki kuchli charchoq bo‘lsa, dam ol.</li>
+      <li>✓ Mashq joyi va pol sirpanmasligiga e'tibor ber.</li>
+      <li>✓ Gantelni oyoq ustiga tushirib yuborish xavfidan ehtiyot bo‘l.</li>
+    </ul>
+  </div>
+  <div class="info">
+    17 yoshda organizm rivojlanishda davom etadi.
+    Shuning uchun keskin vazn yig‘ish, qattiq dieta yoki
+    og‘irlik ortidan quvish tavsiya etilmaydi.
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <b class="logo">JAVOKHIR<span>.</span>FITNESS</b>
+      <p>8 WEEK HOME FITNESS PLAN</p>
+    </div>
+    <div>
+      <p>Designed for personal training.</p>
+      <p>From Javokhir-dev</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE = {
+    theme: "javokhir_fitness_theme",
+    tasks: "javokhir_fitness_tasks",
+    weeks: "javokhir_fitness_weeks"
+  };
+
+  // THEME
+  const themeBtn = document.getElementById("themeBtn");
+
+  function setTheme(theme) {
+    document.body.classList.toggle("light", theme === "light");
+    themeBtn.textContent = theme === "light" ? "🌙" : "☀️";
+    localStorage.setItem(STORAGE.theme, theme);
+  }
+
+  const savedTheme = localStorage.getItem(STORAGE.theme);
+  setTheme(savedTheme || "dark");
+
+  themeBtn.addEventListener("click", function() {
+    const next = document.body.classList.contains("light")
+      ? "dark" : "light";
+    setTheme(next);
+  });
+
+  // EXERCISE CHECKBOXES
+  const tasks = Array.from(document.querySelectorAll(".task"));
+  const progressBar = document.getElementById("exerciseProgress");
+  const progressText = document.getElementById("exerciseText");
+
+  function loadTasks() {
+    let data = {};
+    try {
+      data = JSON.parse(localStorage.getItem(STORAGE.tasks) || "{}");
+    } catch(e) {
+      data = {};
+    }
+
+    tasks.forEach(task => {
+      task.checked = data[task.dataset.id] === true;
+      updateTaskStyle(task);
+    });
+    updateProgress();
+  }
+
+  function updateTaskStyle(task) {
+    const exercise = task.closest(".exercise");
+    exercise.classList.toggle("done", task.checked);
+  }
+
+  function updateProgress() {
+    const done = tasks.filter(t => t.checked).length;
+    const total = tasks.length;
+    const percent = total ? (done / total) * 100 : 0;
+
+    progressBar.style.width = percent + "%";
+    progressText.textContent = done + " / " + total +
+      " mashq bajarildi (" + Math.round(percent) + "%)";
+  }
+
+  function saveTasks() {
+    const data = {};
+    tasks.forEach(task => {
+      data[task.dataset.id] = task.checked;
+    });
+    localStorage.setItem(STORAGE.tasks, JSON.stringify(data));
+  }
+
+  tasks.forEach(task => {
+    task.addEventListener("change", function() {
+      updateTaskStyle(task);
+      updateProgress();
+      saveTasks();
+    });
+  });
+
+  document.getElementById("resetTasks").addEventListener("click", function() {
+    if (!confirm("Barcha mashq belgilarini tozalaysizmi?")) return;
+    tasks.forEach(task => {
+      task.checked = false;
+      updateTaskStyle(task);
+    });
+    saveTasks();
+    updateProgress();
+  });
+
+  loadTasks();
+
+  // WEEKLY TRACKING
+  const weekContainer = document.getElementById("weekInputs");
+
+  function createWeekInputs() {
+    let weeks = [];
+    try {
+      weeks = JSON.parse(localStorage.getItem(STORAGE.weeks) || "[]");
+    } catch(e) {
+      weeks = [];
+    }
+
+    for (let i = 0; i < 8; i++) {
+      const data = weeks[i] || {};
+      const card = document.createElement("div");
+      card.className = "card week-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "Hafta " + (i + 1);
+      card.appendChild(heading);
+
+      const fields = [
+        {name:"weight",label:"Vazn (kg)",placeholder:"Masalan, 56"},
+        {name:"press",label:"Shoulder press (takror)",placeholder:"Natija"},
+        {name:"push",label:"Push-up (takror)",placeholder:"Natija"}
+      ];
+
+      fields.forEach(field => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "field";
+
+        const label = document.createElement("label");
+        label.textContent = field.label;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.inputMode = "decimal";
+        input.placeholder = field.placeholder;
+        input.dataset.week = i;
+        input.dataset.field = field.name;
+        input.value = data[field.name] || "";
+
+        wrapper.appendChild(label);
+        wrapper.appendChild(input);
+        card.appendChild(wrapper);
+      });
+
+      const energyWrap = document.createElement("div");
+      energyWrap.className = "field";
+
+      const energyLabel = document.createElement("label");
+      energyLabel.textContent = "Energiya";
+
+      const select = document.createElement("select");
+      select.dataset.week = i;
+      select.dataset.field = "energy";
+
+      [
+        ["","Bahola"],
+        ["Yaxshi","Yaxshi"],
+        ["O‘rtacha","O‘rtacha"],
+        ["Charchoq","Charchoq"]
+      ].forEach(optionData => {
+        const option = document.createElement("option");
+        option.value = optionData[0];
+        option.textContent = optionData[1];
+        select.appendChild(option);
+      });
+
+      select.value = data.energy || "";
+
+      energyWrap.appendChild(energyLabel);
+      energyWrap.appendChild(select);
+      card.appendChild(energyWrap);
+
+      const noteWrap = document.createElement("div");
+      noteWrap.className = "field";
+
+      const noteLabel = document.createElement("label");
+      noteLabel.textContent = "Izoh";
+
+      const note = document.createElement("textarea");
+      note.rows = 2;
+      note.placeholder = "Uyqu, kayfiyat, mashq haqida...";
+      note.dataset.week = i;
+      note.dataset.field = "note";
+      note.value = data.note || "";
+
+      noteWrap.appendChild(noteLabel);
+      noteWrap.appendChild(note);
+      card.appendChild(noteWrap);
+
+      weekContainer.appendChild(card);
+    }
+  }
+
+  function collectWeeks() {
+    const result = Array.from({length:8}, () => ({
+      weight:"",
+      press:"",
+      push:"",
+      energy:"",
+      note:""
+    }));
+
+    const inputs = weekContainer.querySelectorAll("[data-week]");
+    inputs.forEach(input => {
+      const index = Number(input.dataset.week);
+      const field = input.dataset.field;
+      if (result[index]) {
+        result[index][field] = input.value;
+      }
+    });
+    return result;
+  }
+
+  function saveWeeks() {
+    const data = collectWeeks();
+    localStorage.setItem(STORAGE.weeks, JSON.stringify(data));
+    document.getElementById("saveStatus").textContent =
+      "✓ Natijalar ushbu qurilmaga saqlandi.";
+  }
+
+  createWeekInputs();
+
+  document.getElementById("saveWeeks").addEventListener("click", saveWeeks);
+
+  // AUTO SAVE WEEKLY INPUTS
+  weekContainer.addEventListener("input", function() {
+    saveWeeks();
+  });
+  weekContainer.addEventListener("change", function() {
+    saveWeeks();
+  });
+
+  // EXPORT TRACKING
+  document.getElementById("exportWeeks").addEventListener("click", function() {
+    const data = collectWeeks();
+    let output = "JAVOKHIR FITNESS - 8 HAFTALIK NATIJALAR\n\n";
+
+    data.forEach((week, i) => {
+      output += "HAFTA " + (i + 1) + "\n";
+      output += "Vazn: " + week.weight + "\n";
+      output += "Shoulder press: " + week.press + "\n";
+      output += "Push-up: " + week.push + "\n";
+      output += "Energiya: " + week.energy + "\n";
+      output += "Izoh: " + week.note + "\n\n";
+    });
+
+    const textArea = document.createElement("textarea");
+    textArea.value = output;
+    textArea.style.position = "fixed";
+    textArea.style.opacity = "0";
+    document.body.appendChild(textArea);
+    textArea.select();
+
+    try {
+      const copied = document.execCommand("copy");
+      document.getElementById("saveStatus").textContent =
+        copied ? "✓ Jadval nusxalandi." :
+        "Nusxalash amalga oshmadi. Matnni qo‘lda nusxalang.";
+    } catch(e) {
+      document.getElementById("saveStatus").textContent =
+        "Nusxalash amalga oshmadi.";
+    }
+
+    document.body.removeChild(textArea);
+  });
+
+  // NAVIGATION
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function(event) {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
